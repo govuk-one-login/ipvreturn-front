@@ -3,19 +3,19 @@ import { ReturnController } from "../../../controller/ReturnController";
 import { createDynamoDbClient } from "../../../utils/DynamoDBFactory";
 import { EnvironmentVariables } from "../../../utils/EnvironmentVariables";
 import axios from "axios";
-import type { Mocked } from 'vitest';
+import type { Mocked } from "vitest";
 
 let returnCtrl: ReturnController;
 vi.mock("../../../services/ReturnService", () => {
-	class ReturnService {
-		constructor() {}
+  class ReturnService {
+    constructor() {}
 
-		static getInstance = vi.fn().mockReturnValue(new ReturnService())
-		createSession = vi.fn().mockResolvedValue("123456")
-		deleteSession = vi.fn().mockImplementation(() => Promise.resolve())
-		getParameter = vi.fn().mockResolvedValue("mockClientId")
-	}
-	return { ReturnService }
+    static getInstance = vi.fn().mockReturnValue(new ReturnService());
+    createSession = vi.fn().mockResolvedValue("123456");
+    deleteSession = vi.fn().mockImplementation(() => Promise.resolve());
+    getParameter = vi.fn().mockResolvedValue("mockClientId");
+  }
+  return { ReturnService };
 });
 
 const mockDynamoDbClient = vi.mocked(createDynamoDbClient());

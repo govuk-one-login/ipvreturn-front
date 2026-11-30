@@ -5,10 +5,12 @@ import { loggingHelper } from "../../../utils/LoggingHelper";
 
 const mockSend = vi.fn();
 vi.mock("@aws-sdk/client-ssm", () => ({
-  SSMClient: vi.fn(class {
-	constructor() {}
-	send = mockSend
-  }),
+  SSMClient: vi.fn(
+    class {
+      constructor() {}
+      send = mockSend;
+    }
+  ),
   GetParameterCommand: vi.fn(),
 }));
 
